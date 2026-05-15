@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevistas de Trabajo · Navarra Capital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f7f7f7;
+  --bg-dim: #fafafa;
+  --ink: #1a1a1a;
+  --ink-mid: #333333;
+  --ink-soft: #666666;
+  --ink-faint: #999999;
+  --line: #e5e5e5;
+  --line-soft: #efefef;
+  --black: #000000;
+  --accent: #1a1a1a;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'STIX Two Text', Georgia, serif;
+  background: var(--bg); color: var(--ink-mid);
+  font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* HERO */
+.hero {
+  border-bottom: 1px solid var(--line);
+  padding: 56px 40px 36px;
+}
+.hero-inner { max-width: 1320px; margin: 0 auto; }
+.kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink); font-weight: 600; margin-bottom: 18px;
+}
+.hero h1 {
+  font-family: 'STIX Two Text', serif;
+  font-size: clamp(40px, 5.5vw, 68px); font-weight: 600;
+  line-height: 1.02; letter-spacing: -0.015em;
+  color: var(--black); margin: 0 0 16px;
+}
+.hero .sub {
+  font-size: 18px; line-height: 1.55; color: var(--ink-soft);
+  max-width: 700px; margin: 0; font-style: italic;
+}
+
+/* STATS */
+.stats {
+  display: flex; gap: 48px; flex-wrap: wrap;
+  margin-top: 32px; padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+}
+.stat-item .num {
+  font-family: 'STIX Two Text', serif;
+  font-size: 32px; font-weight: 600; color: var(--black);
+  line-height: 1; letter-spacing: -0.01em;
+}
+.stat-item .lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft); margin-top: 6px; font-weight: 500;
+}
+
+/* "EN ESTE DÍA" */
+.today-strip {
+  background: var(--bg-dim);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 40px;
+}
+.today-inner {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: 220px 1fr; gap: 32px;
+  align-items: center;
+}
+.today-photo {
+  aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--bg-alt); cursor: pointer;
+}
+.today-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.today-photo:hover img { transform: scale(1.04); }
+.today-content { cursor: pointer; }
+.today-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600; margin-bottom: 10px;
+}
+.today-name {
+  font-family: 'STIX Two Text', serif;
+  font-size: 28px; font-weight: 600; color: var(--black);
+  margin: 0 0 4px; line-height: 1.1;
+}
+.today-role {
+  font-family: 'STIX Two Text', serif;
+  font-size: 17px; font-style: italic; color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+.today-title {
+  font-family: 'STIX Two Text', serif;
+  font-size: 16px; color: var(--ink-mid); line-height: 1.45;
+  margin: 0 0 12px;
+}
+.today-meta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; color: var(--ink-faint); letter-spacing: 0.04em;
+}
+
+/* COLLECTIONS */
+.collections-section {
+  border-bottom: 1px solid var(--line);
+  padding: 40px 40px 48px;
+}
+.collections-inner { max-width: 1320px; margin: 0 auto; }
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--ink); font-weight: 600; margin-bottom: 22px;
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.section-title .hint {
+  font-family: 'STIX Two Text', serif;
+  font-style: italic; font-weight: 400;
+  font-size: 13px; color: var(--ink-faint); letter-spacing: 0;
+  text-transform: none;
+}
+.collections {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.collection {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  cursor: pointer; background: var(--ink); color: #fff;
+}
+.collection img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.55; transition: opacity .3s, transform .8s;
+}
+.collection:hover img { opacity: 0.4; transform: scale(1.04); }
+.collection-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 100%);
+}
+.collection-content {
+  position: relative; height: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 18px 20px;
+}
+.collection-name {
+  font-family: 'STIX Two Text', serif;
+  font-size: 20px; font-weight: 600;
+  line-height: 1.15; margin: 0 0 6px;
+}
+.collection-count {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85); font-weight: 500;
+}
+
+/* CONTROLS */
+.controls {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.controls-inner {
+  max-width: 1320px; margin: 0 auto;
+  padding: 14px 40px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.search-wrap { position: relative; flex: 1 1 280px; min-width: 220px; }
+.search-wrap svg {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-faint); pointer-events: none;
+}
+input.search {
+  width: 100%; padding: 11px 14px 11px 42px;
+  border: 1px solid var(--line); background: #fff;
+  border-radius: 0;
+  font-family: 'STIX Two Text', serif; font-size: 16px; font-style: italic;
+  outline: none; transition: border-color .15s;
+  color: var(--ink-mid);
+}
+input.search:focus { border-color: var(--black); }
+input.search::placeholder { color: var(--ink-faint); }
+select {
+  padding: 10px 28px 10px 12px;
+  border: 1px solid var(--line); background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23666' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E")
+    right 10px center / 9px no-repeat;
+  border-radius: 0;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 0.04em;
+  color: var(--ink-mid); outline: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  transition: border-color .15s;
+}
+select:hover, select:focus { border-color: var(--black); }
+.btn-clear, .btn-faves {
+  padding: 10px 14px; background: transparent; border: 1px solid var(--line);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; color: var(--ink-mid); transition: all .15s;
+}
+.btn-clear:hover, .btn-faves:hover { color: var(--black); border-color: var(--black); }
+.btn-faves.active { background: var(--black); color: #fff; border-color: var(--black); }
+.btn-faves .heart { color: inherit; }
+
+/* VIEW TABS */
+.view-tabs { display: flex; gap: 0; border-left: 1px solid var(--line); }
+.view-tab {
+  padding: 10px 16px; border: 1px solid var(--line); border-left: none;
+  background: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; color: var(--ink-mid); transition: all .15s;
+}
+.view-tab.active { background: var(--black); color: #fff; border-color: var(--black); }
+
+/* MAIN */
+main { max-width: 1320px; margin: 0 auto; padding: 32px 40px 80px; }
+.meta-bar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 28px;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; color: var(--ink-soft);
+}
+.count-display strong { color: var(--black); font-weight: 600; }
+.active-collection {
+  font-family: 'STIX Two Text', serif; font-style: italic;
+  margin-left: 12px; color: var(--ink-faint);
+}
+.active-collection .clear-coll {
+  cursor: pointer; color: var(--ink-mid); margin-left: 8px;
+  font-style: normal; font-family: 'Montserrat', sans-serif;
+  font-size: 10px; text-decoration: underline;
+}
+
+/* GRID */
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 48px 28px;
+}
+.card {
+  cursor: pointer; transition: opacity .2s ease;
+  display: flex; flex-direction: column; position: relative;
+}
+.card:hover { opacity: 0.78; }
+.card-photo {
+  aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--bg-alt); position: relative;
+}
+.card-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .8s ease;
+}
+.card:hover .card-photo img { transform: scale(1.03); }
+.card-fave {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.92);
+  border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; opacity: 0; transition: opacity .2s, background .15s;
+  z-index: 2;
+}
+.card:hover .card-fave { opacity: 1; }
+.card-fave:hover { background: #fff; }
+.card-fave svg { width: 16px; height: 16px; }
+.card-fave.is-fave { opacity: 1; }
+.card-fave.is-fave svg { fill: var(--black); stroke: var(--black); }
+.card-body { padding: 14px 0 4px; }
+.card-loc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600; margin-bottom: 6px;
+}
+.card-name {
+  font-family: 'STIX Two Text', serif;
+  font-size: 18px; font-weight: 600; color: var(--black);
+  margin: 0 0 2px; letter-spacing: -0.005em; line-height: 1.2;
+}
+.card-role {
+  font-family: 'STIX Two Text', serif;
+  font-size: 13px; font-style: italic; color: var(--ink-soft);
+  margin: 0 0 6px; line-height: 1.3;
+}
+.card-title {
+  font-family: 'STIX Two Text', serif;
+  font-size: 14px; font-weight: 400; line-height: 1.35;
+  color: var(--ink-mid); margin: 0 0 10px;
+}
+.card-meta {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; color: var(--ink-faint); letter-spacing: 0.02em;
+  display: flex; gap: 8px;
+}
+.card-meta .dot { color: var(--line); }
+
+/* MAP */
+.map-wrap {
+  height: 70vh; min-height: 540px;
+  border: 1px solid var(--line); position: relative; background: var(--bg-alt);
+}
+#map { height: 100%; width: 100%; }
+.leaflet-container { font-family: 'Montserrat', sans-serif; }
+.leaflet-popup-content-wrapper { border-radius: 0; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.leaflet-popup-content {
+  margin: 16px 18px; font-family: 'STIX Two Text', serif;
+  font-size: 14px; line-height: 1.4; max-width: 240px;
+}
+.popup-loc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); margin-bottom: 8px; font-weight: 600;
+}
+.popup-count { font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--ink-soft); margin-bottom: 8px; }
+.popup-list { margin: 0; padding: 0; list-style: none; }
+.popup-list li {
+  padding: 6px 0; border-top: 1px solid var(--line-soft);
+  font-size: 13px; cursor: pointer;
+}
+.popup-list li:hover { color: var(--black); }
+.popup-list li:first-child { border-top: none; }
+.dot-marker { background: var(--black); border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+
+/* TIMELINE */
+.timeline { padding-top: 8px; }
+.tl-year {
+  display: grid; grid-template-columns: 120px 1fr; gap: 32px;
+  padding: 28px 0; border-top: 1px solid var(--line);
+}
+.tl-year:first-child { border-top: none; padding-top: 0; }
+.tl-year-label {
+  font-family: 'STIX Two Text', serif; font-size: 64px; font-weight: 600;
+  color: var(--black); line-height: 1; letter-spacing: -0.02em;
+}
+.tl-year-count {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-soft); margin-top: 8px;
+}
+.tl-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+.tl-item { cursor: pointer; transition: opacity .15s; }
+.tl-item:hover { opacity: 0.7; }
+.tl-thumb {
+  aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-alt); margin-bottom: 6px;
+}
+.tl-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tl-cap {
+  font-family: 'STIX Two Text', serif; font-size: 12px;
+  color: var(--ink-mid); line-height: 1.25;
+}
+
+/* STATE */
+.state {
+  text-align: center; padding: 120px 20px;
+  color: var(--ink-soft);
+  font-family: 'Montserrat', sans-serif; font-size: 13px; letter-spacing: 0.04em;
+}
+.spinner {
+  display: inline-block; width: 18px; height: 18px;
+  border: 2px solid var(--line); border-top-color: var(--black);
+  border-radius: 50%; animation: spin .8s linear infinite;
+  vertical-align: middle; margin-right: 10px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { color: #b71d22; }
+
+/* DETAIL READER */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  z-index: 100; display: none;
+  align-items: stretch; justify-content: flex-end;
+  opacity: 0; transition: opacity .25s ease;
+}
+.overlay.open { display: flex; opacity: 1; }
+.reader {
+  width: min(900px, 96vw); height: 100vh; background: #fff;
+  overflow-y: auto;
+  transform: translateX(40px);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.overlay.open .reader { transform: translateX(0); }
+.reader-toolbar {
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 24px;
+}
+.toolbar-group { display: flex; gap: 8px; align-items: center; }
+.toolbar-btn {
+  background: #fff; border: 1px solid var(--line); border-radius: 0;
+  width: 36px; height: 36px;
+  cursor: pointer; font-size: 14px; color: var(--ink-soft);
+  display: flex; align-items: center; justify-content: center;
+  transition: all .15s;
+}
+.toolbar-btn:hover { color: var(--black); border-color: var(--black); }
+.toolbar-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.toolbar-btn svg { width: 16px; height: 16px; }
+.toolbar-btn.is-fave svg { fill: currentColor; }
+.toolbar-share { position: relative; }
+.share-menu {
+  position: absolute; top: 100%; right: 0; margin-top: 4px;
+  background: #fff; border: 1px solid var(--line);
+  display: none; min-width: 200px; z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.share-menu.open { display: block; }
+.share-menu button {
+  display: block; width: 100%; text-align: left;
+  padding: 10px 14px; background: transparent; border: none;
+  font-family: 'Montserrat', sans-serif; font-size: 12px;
+  cursor: pointer; color: var(--ink-mid); transition: background .15s;
+}
+.share-menu button:hover { background: var(--bg-alt); color: var(--black); }
+.reader-photo {
+  width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  background: var(--bg-alt);
+}
+.reader-photo img { width: 100%; height: 100%; object-fit: cover; }
+.reader-body { padding: 36px 56px 60px; max-width: 720px; margin: 0 auto; }
+.reader-loc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600; margin-bottom: 14px;
+}
+.reader-name {
+  font-family: 'STIX Two Text', serif;
+  font-size: 36px; font-weight: 700; color: var(--black);
+  margin: 0 0 6px; line-height: 1.05; letter-spacing: -0.01em;
+}
+.reader-role {
+  font-family: 'STIX Two Text', serif;
+  font-size: 18px; font-style: italic; color: var(--ink-soft);
+  margin: 0 0 24px;
+}
+.reader-title {
+  font-family: 'STIX Two Text', serif;
+  font-size: 26px; font-weight: 400; font-style: italic;
+  line-height: 1.2; color: var(--ink-mid);
+  margin: 0 0 20px; letter-spacing: -0.005em;
+}
+.reader-caption {
+  color: var(--ink-soft); font-size: 14px; font-style: italic;
+  margin: 0 0 28px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+  line-height: 1.55;
+}
+.reader-meta {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px 28px; margin-bottom: 36px;
+  padding-bottom: 28px; border-bottom: 1px solid var(--line);
+}
+.meta-item .lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600; margin-bottom: 4px;
+}
+.meta-item .val { font-size: 15px; color: var(--ink); }
+.reader-content {
+  font-family: 'STIX Two Text', serif; font-size: 17px;
+  line-height: 1.8; color: var(--ink-mid);
+}
+.reader-content p { margin: 0 0 22px; }
+.reader-content p:first-child::first-letter {
+  font-size: 64px; font-weight: 600; color: var(--black);
+  float: left; line-height: 0.85; padding: 6px 8px 0 0;
+}
+.reader-content h2, .reader-content h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--black); font-weight: 600;
+  margin: 40px 0 18px;
+}
+.reader-content blockquote {
+  margin: 32px 0; padding: 0 0 0 24px;
+  border-left: 3px solid var(--black);
+  font-family: 'STIX Two Text', serif; font-size: 22px; font-style: italic;
+  font-weight: 500; color: var(--black); line-height: 1.35;
+}
+.reader-content img { max-width: 100%; height: auto; margin: 24px 0; }
+.reader-content a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.reader-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 32px 0 20px; }
+.tag {
+  background: var(--bg-alt); color: var(--ink-soft);
+  padding: 4px 10px;
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500;
+  cursor: pointer; transition: all .15s;
+}
+.tag:hover { background: var(--black); color: #fff; }
+.reader-orig {
+  display: inline-block; padding: 12px 24px; margin-top: 8px;
+  background: var(--black); color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; transition: background .15s;
+}
+.reader-orig:hover { background: var(--ink-mid); }
+
+/* RELATED */
+.related-section {
+  margin-top: 48px; padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+.related-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--black); font-weight: 600; margin-bottom: 22px;
+}
+.related-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+}
+.related-card {
+  cursor: pointer; transition: opacity .15s;
+}
+.related-card:hover { opacity: 0.7; }
+.related-thumb { aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-alt); margin-bottom: 10px; }
+.related-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.related-loc {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 600; margin-bottom: 4px;
+}
+.related-name {
+  font-family: 'STIX Two Text', serif;
+  font-size: 14px; font-weight: 600; color: var(--black);
+  line-height: 1.15;
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .hero { padding: 36px 22px 28px; }
+  .stats { gap: 24px; }
+  .stat-item .num { font-size: 24px; }
+  .today-strip { padding: 24px 22px; }
+  .today-inner { grid-template-columns: 1fr; gap: 16px; }
+  .today-photo { max-width: 240px; }
+  .collections-section { padding: 28px 22px 32px; }
+  .controls-inner { padding: 12px 22px; }
+  main { padding: 24px 22px 60px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 14px; }
+  .card-name { font-size: 15px; }
+  .card-role { font-size: 12px; }
+  .card-title { font-size: 12px; }
+  .reader-body { padding: 24px 24px 60px; }
+  .reader-meta { grid-template-columns: 1fr; }
+  .reader-name { font-size: 28px; }
+  .reader-title { font-size: 20px; }
+  .reader-content { font-size: 16px; }
+  .related-grid { grid-template-columns: 1fr 1fr; }
+  .tl-year { grid-template-columns: 1fr; gap: 12px; }
+  .tl-year-label { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Navarra Capital</div>
+    <h1>Entrevistas de Trabajo</h1>
+    <p class="sub">El lado más humano y personal de las personas empresarias, directivas y emprendedoras que se han convertido en referentes de sus respectivos sectores.</p>
+    <div class="stats" id="stats" style="display:none">
+      <div class="stat-item"><div class="num" id="s-posts">—</div><div class="lbl">Entrevistas</div></div>
+      <div class="stat-item"><div class="num" id="s-years">—</div><div class="lbl">Años de archivo</div></div>
+      <div class="stat-item"><div class="num" id="s-locs">—</div><div class="lbl">Localidades</div></div>
+      <div class="stat-item"><div class="num" id="s-sectors">—</div><div class="lbl">Sectores</div></div>
+      <div class="stat-item"><div class="num" id="s-journalists">—</div><div class="lbl">Periodistas</div></div>
+      <div class="stat-item"><div class="num" id="s-photogs">—</div><div class="lbl">Fotógrafos</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="collections-section" id="collections-section" style="display:none">
+  <div class="collections-inner">
+    <div class="section-title">
+      <span>Colecciones temáticas</span>
+      <span class="hint">Selecciones editoriales para descubrir el archivo</span>
+    </div>
+    <div class="collections" id="collections"></div>
+  </div>
+</section>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search" class="search" placeholder="Busca por nombre, empresa o titular…">
+    </div>
+    <select id="f-year"><option value="">Todos los años</option></select>
+    <select id="f-journalist"><option value="">Todos los periodistas</option></select>
+    <select id="f-location"><option value="">Toda Navarra</option></select>
+    <select id="f-sector"><option value="">Todos los sectores</option></select>
+    <select id="f-photographer"><option value="">Cualquier fotógrafo</option></select>
+    <button class="btn-faves" id="btn-faves"><span class="heart">♡</span> Favoritas</button>
+    <button class="btn-clear" id="clear">Limpiar</button>
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="grid">Galería</button>
+      <button class="view-tab" data-view="map">Mapa</button>
+      <button class="view-tab" data-view="timeline">Cronología</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="meta-bar">
+    <div class="count-display">
+      <span id="count">Cargando…</span>
+      <span class="active-collection" id="active-coll"></span>
+    </div>
+    <div class="sort-wrap">
+      <select id="sort">
+        <option value="date-desc">Más recientes</option>
+        <option value="date-asc">Más antiguas</option>
+        <option value="name-asc">Nombre (A→Z)</option>
+        <option value="random">Aleatorio</option>
+      </select>
+    </div>
+  </div>
+  <div id="state" class="state"><span class="spinner"></span>Conectando con NavarraCapital.es…</div>
+  <div id="grid-view"><div id="grid" class="grid" style="display:none"></div></div>
+  <div id="map-view" style="display:none"><div class="map-wrap"><div id="map"></div></div></div>
+  <div id="timeline-view" style="display:none"><div id="timeline" class="timeline"></div></div>
+</main>
+
+<div class="overlay" id="overlay">
+  <article class="reader" id="reader">
+    <div class="reader-toolbar">
+      <div class="toolbar-group">
+        <button class="toolbar-btn" id="r-prev" title="Anterior" aria-label="Anterior">←</button>
+        <button class="toolbar-btn" id="r-next" title="Siguiente" aria-label="Siguiente">→</button>
+      </div>
+      <div class="toolbar-group">
+        <button class="toolbar-btn" id="r-fave" title="Guardar favorito" aria-label="Favorito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <div class="toolbar-share">
+          <button class="toolbar-btn" id="r-share" title="Compartir" aria-label="Compartir">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <div class="share-menu" id="share-menu">
+            <button data-share="copy">Copiar enlace</button>
+            <button data-share="twitter">Compartir en X / Twitter</button>
+            <button data-share="linkedin">Compartir en LinkedIn</button>
+            <button data-share="whatsapp">Compartir en WhatsApp</button>
+            <button data-share="email">Enviar por correo</button>
+          </div>
+        </div>
+        <button class="toolbar-btn" id="r-close" title="Cerrar" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="reader-photo"><img id="r-img" src="" alt=""></div>
+    <div class="reader-body">
+      <div class="reader-loc" id="r-loc"></div>
+      <h1 class="reader-name" id="r-name"></h1>
+      <div class="reader-role" id="r-role"></div>
+      <h2 class="reader-title" id="r-title"></h2>
+      <p class="reader-caption" id="r-caption"></p>
+      <div class="reader-meta">
+        <div class="meta-item"><div class="lbl">Periodista</div><div class="val" id="r-journalist"></div></div>
+        <div class="meta-item"><div class="lbl">Fotografía</div><div class="val" id="r-photographer"></div></div>
+        <div class="meta-item"><div class="lbl">Fecha</div><div class="val" id="r-date"></div></div>
+        <div class="meta-item"><div class="lbl">Localización</div><div class="val" id="r-loc-full"></div></div>
+      </div>
+      <div class="reader-content" id="r-content">
+        <div class="state"><span class="spinner"></span>Cargando entrevista completa…</div>
+      </div>
+      <div class="reader-tags" id="r-tags"></div>
+      <a class="reader-orig" id="r-orig" target="_blank" rel="noopener">Ver original en NavarraCapital.es →</a>
+      <div class="related-section">
+        <div class="related-title">Sigue descubriendo</div>
+        <div class="related-grid" id="r-related"></div>
+      </div>
+    </div>
+  </article>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const API = 'https://navarracapital.es/wp-json/wp/v2/posts';
+const CATEGORY_ID = 16074;
+const FAVE_KEY = 'nc-entrevistas-faves';
+
+const COORDS = {
+  'Pamplona':[42.8125,-1.6458],'Tudela':[42.0625,-1.6056],'Estella':[42.6722,-2.0306],
+  'Estella-Lizarra':[42.6722,-2.0306],'Tafalla':[42.5278,-1.6750],'Olite':[42.4830,-1.6500],
+  'Sangüesa':[42.5733,-1.2828],'Caparroso':[42.3450,-1.6481],'Peralta':[42.3402,-1.7972],
+  'Marcilla':[42.3197,-1.7333],'Cadreita':[42.2117,-1.6889],'Ablitas':[41.9908,-1.6453],
+  'Murchante':[42.0167,-1.5833],'Alsasua':[42.8989,-2.1683],'Berrioplano':[42.8333,-1.6667],
+  'Mutilva':[42.7833,-1.6167],'Huarte':[42.8333,-1.6000],'Lodosa':[42.4150,-2.0742],
+  'Viana':[42.5167,-2.3667],'Cintruénigo':[42.0731,-1.8092],'Corella':[42.1175,-1.7822],
+  'Cascante':[41.9961,-1.6800],'Ribaforada':[41.9897,-1.5067],'Buñuel':[41.9622,-1.4356],
+  'Burlada':[42.8278,-1.6133],'Villava':[42.8267,-1.6175],'Berriozar':[42.8222,-1.6667],
+  'Ansoáin':[42.8294,-1.6356],'Cizur':[42.7944,-1.6917],'Funes':[42.3133,-1.8000],
+  'Lerín':[42.4847,-1.9744],'San Adrián':[42.3361,-1.9342],'Sartaguda':[42.3833,-2.0500],
+  'Echarri':[42.9133,-2.0167],'Echarri-Aranaz':[42.9133,-2.0167],'Falces':[42.3825,-1.7964],
+  'Valtierra':[42.2167,-1.6286],'Castejón':[42.1758,-1.6864],'Lumbier':[42.6500,-1.3083],
+  'Sesma':[42.4750,-2.0833],'Andosilla':[42.3989,-1.9433],'Aoiz':[42.7800,-1.3661],
+  'Roncesvalles':[43.0150,-1.3203],'Beriáin':[42.7500,-1.6167],'Pitillas':[42.4264,-1.6033],
+  'Azagra':[42.3083,-1.8983],'Larraga':[42.5764,-1.8189],'Cabanillas':[41.9333,-1.5500],
+  'Galar':[42.7500,-1.7333],'Noáin':[42.7794,-1.6364],'Barañáin':[42.8042,-1.6786],
+  'Etxauri':[42.8000,-1.7833],'Egüés':[42.8167,-1.5500],'Mendavia':[42.4267,-2.1869],
+  'Carcastillo':[42.3781,-1.4406],'Olazagutía':[42.8833,-2.1833],'Lakuntza':[42.9333,-1.9667],
+  'Iruña':[42.8125,-1.6458],'Iruña de Oca':[42.8694,-2.7833],
+  'Ribera':[42.0625,-1.6056],'Tierra Estella':[42.6722,-2.0306],
+  'Pirineo':[42.8000,-1.3000],'Comarca de Pamplona':[42.8125,-1.6458]
+};
+const LOCALIDADES_NAVARRA = new Set(Object.keys(COORDS));
+
+const SECTOR_KEYWORDS = [
+  'Industria','Agroalimentaria','Gastronomía','Hostelería','Energía','Energías renovables',
+  'Construcción','Tecnología','Salud','Innovación','Emprendimiento','Automoción','Agricultura',
+  'Ganadería','Sostenibilidad','Cultura','Arquitectura','Deporte','Vino','Turismo','Economía',
+  'Empresa familiar','Talento','Empresa navarra','Internacionalización','Comercio','Educación',
+  'Formación','Asesoría','Consultoría','Logística','Transporte','Servicios','Banca','Finanzas',
+  'Inmobiliaria','Moda','Inteligencia Artificial','Digitalización'
+];
+
+const PHOTO_ALIASES = {
+  'Víctor Rodrigo': 'Víctor Ruiz',
+  'Víctor Rorigo': 'Víctor Ruiz',
+  'Víctor Rodrígo': 'Víctor Ruiz',
+  'M. Bidegain': 'Miguel Bidegain'
+};
+
+const NAME_STOPWORDS = new Set([
+  'El','La','Los','Las','Un','Una','Su','Del','De','En','Al','A','Y','O','Pero','Tras',
+  'Hace','Desde','Cuando','Durante','Para','Como','Con','Por','Sin','Bajo','Sobre','Aún',
+  'Hoy','Mañana','Ayer','Ahora','Después','Antes','Siempre','Nunca','Tan','Tanto','Quien',
+  'Pamplonés','Pamplonesa','Tudelano','Tudelana','Navarro','Navarra','Donostiarra',
+  'Madrileño','Madrileña','Pucelano','Pucelana','Castellonense','Catalán','Catalana',
+  'Bilbaíno','Bilbaína','Asturiano','Asturiana','Bogotano','Bogotana','Barcelonés','Barcelonesa',
+  'Valenciano','Valenciana','Sevillano','Sevillana','Estellés','Estellesa','Tafallés','Tafallesa',
+  'Riojano','Riojana','Vasco','Vasca','Gallego','Gallega','Argentino','Argentina',
+  'Mexicano','Mexicana','Chileno','Chilena','Peruano','Peruana','Colombiano','Colombiana',
+  'Cuando','Mientras','Aunque','Justo','Recién','Recientemente','Tiempo','Vida','Año','Años',
+  'Cierto','Esta','Este','Esa','Ese','Aquella','Aquel','Casi','Apenas','Ya','Aún','Es',
+  'Su','Sus','Mi','Tu','Nuestra','Nuestro'
+]);
+
+// Nombres femeninos comunes en España para detectar "Mujeres líderes"
+const NOMBRES_FEMENINOS = new Set([
+  'Ana','María','Maria','Marta','Patricia','Sandra','Cristina','Laura','Sara','Eva','Carmen',
+  'Raquel','Lucía','Lucia','Elena','Isabel','Beatriz','Teresa','Pilar','Mónica','Monica',
+  'Silvia','Susana','Carolina','Andrea','Paula','Alicia','Rocío','Rocio','Inés','Ines',
+  'Irene','Verónica','Veronica','Natalia','Adriana','Lorena','Esther','Nuria','Núria',
+  'Gemma','Olga','Marina','Yolanda','Mercedes','Margarita','Almudena','Amaya','Aitana',
+  'Aitziber','Aizpea','Aizpeña','Anaïs','Anais','Anuska','Aranzazu','Aránzazu','Arantxa',
+  'Arantza','Ane','Begoña','Berta','Blanca','Camino','Concepción','Concha','Consuelo',
+  'Dolores','Edurne','Elisa','Emma','Encarna','Esperanza','Estela','Estíbaliz','Estibaliz',
+  'Fátima','Fatima','Felisa','Garbiñe','Gloria','Gorka','Idoia','Iratxe','Irache','Itziar',
+  'Iratxe','Iciar','Izaskun','Jaione','Josune','Josefa','Juana','Julia','Lola','Lurdes',
+  'Lourdes','Maitane','Maite','Maria José','Mª','Maria Pilar','Maribel','Maika','Marisa',
+  'Maru','Maxine','Maialen','Mayte','Miren','Miryam','Miriam','Nahia','Nekane','Nerea',
+  'Nieves','Noelia','Núria','Pepa','Pepi','Pia','Pía','Reyes','Roberta','Sagrario',
+  'Saioa','Saray','Sofía','Sofia','Sole','Soledad','Sonia','Susi','Tamara','Tania',
+  'Trinidad','Vanesa','Vanessa','Victoria','Virginia','Yaiza','Yasmina','Yolanda','Zaira',
+  'Helga','Romina','Romana','Naiara','Naroa','Nayara','Asun','Asunción','Belén','Belen',
+  'Cecilia','Charo','Chelo','Conchi','Edurne','Eider','Eli','Erika','Eulalia','Felisa',
+  'Fina','Garaitz','Garazi','Gema','Hodei','Iciar','Idurre','Ines','Iratxe','Itxaso',
+  'Izaro','Jaione','Janire','Jasmina','Joana','Jone','Lara','Larraitz','Leire','Lide',
+  'Loreto','Luisa','Maddi','Maialen','Margarita','Miren','Naiara','Nahia','Nahikari','Nora',
+  'Oihana','Olaia','Onintza','Patxika','Pepa','Pilare','Pili','Pino','Sole','Susi','Txaro',
+  'Txus','Uxue','Xanti','Xubeli','Vicenta','Florinda','Soraya','Halconeras'
+]);
+
+// Verbos / patrones que indican el cargo
+const CARGO_PATTERNS = [
+  /(?:ejerce|trabaja|act[uú]a)\s+como\s+([^.,;]{4,80})/i,
+  /(?:es|son)\s+(?:el|la|los|las)\s+([^.,;]{4,80})/i,
+  /se\s+encuentra\s+al\s+frente\s+de\s+([^.,;]{4,80})/i,
+  /est[áa]\s+al\s+frente\s+de\s+([^.,;]{4,80})/i,
+  /fue\s+nombrad[oa]\s+([^.,;]{4,80})/i,
+  /(?:lidera|dirige|preside|gestiona|capitanea|encabeza|gerencia)\s+([^.,;]{4,80})/i,
+  /(?:fund[oó]|cre[oó])\s+([^.,;]{4,80})/i,
+  /,\s+([^,.]{4,60}\s+de\s+[^,.]{4,40})/i  // captura "..., CEO de Air Ron"
+];
+
+// Colecciones temáticas curadas
+const COLLECTIONS = [
+  { id: 'mujeres', name: 'Mujeres líderes', filter: p => p.nombre && NOMBRES_FEMENINOS.has(p.nombre.split(' ')[0]) },
+  { id: 'gastro', name: 'Gastronomía y hostelería', filter: p => p.sector.some(s => /gastron|hostele/i.test(s)) || p.todosTags.some(t => /restaurant|chef|cocina/i.test(t)) },
+  { id: 'industria', name: 'Industria y manufactura', filter: p => p.sector.some(s => /industria/i.test(s)) },
+  { id: 'innovacion', name: 'Innovación y tecnología', filter: p => p.todosTags.some(t => /innovaci|tecnolog|digital|inteligencia\s+artificial|software|startup/i.test(t)) },
+  { id: 'agro', name: 'Mundo agro', filter: p => p.sector.some(s => /agroaliment|agricult|ganader|vino/i.test(s)) },
+  { id: 'energia', name: 'Energía y sostenibilidad', filter: p => p.todosTags.some(t => /energ|renovabl|sostenib|e[óo]lic|hidr[óo]gen|fotovoltaic/i.test(t)) },
+  { id: 'cultura', name: 'Cultura, deporte y comunicación', filter: p => p.sector.some(s => /cultura|deporte/i.test(s)) || p.todosTags.some(t => /cultura|deport|periodis|comunicaci/i.test(t)) },
+  { id: 'familiar', name: 'Empresa familiar', filter: p => p.todosTags.some(t => /empresa\s+familiar/i.test(t)) },
+  { id: 'internac', name: 'Talento internacional', filter: p => p.todosTags.some(t => /internacionaliz/i.test(t)) || /pa[íi]ses|mundo|continent/i.test(p.titulo) }
+];
+
+let allPosts = [];
+let filtered = [];
+let currentView = 'grid';
+let currentCollection = null;
+let onlyFaves = false;
+let mapInstance = null, mapMarkers = [];
+let timelineRendered = false;
+let currentReaderIndex = -1;
+let currentReaderList = [];
+// Paginación progresiva (infinite scroll)
+const PAGE_SIZE = 30;
+let gridShown = 0;
+let gridObserver = null;
+
+const $ = id => document.getElementById(id);
+const decode = s => { const t = document.createElement('textarea'); t.innerHTML = s||''; return t.value; };
+const strip = s => (s||'').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const fmt = iso => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtShort = iso => {
+  const d = new Date(iso);
+  const dd = String(d.getDate()).padStart(2,'0');
+  const mm = String(d.getMonth()+1).padStart(2,'0');
+  return `${dd}/${mm}/${d.getFullYear()}`;
+};
+const monthDay = iso => iso.substring(5,10);
+
+// FAVORITES
+function getFaves() {
+  try { return new Set(JSON.parse(localStorage.getItem(FAVE_KEY) || '[]')); }
+  catch { return new Set(); }
+}
+function setFaves(s) {
+  localStorage.setItem(FAVE_KEY, JSON.stringify([...s]));
+}
+function isFave(id) { return getFaves().has(id); }
+function toggleFave(id) {
+  const s = getFaves();
+  if (s.has(id)) s.delete(id); else s.add(id);
+  setFaves(s);
+}
+
+// PARSE CAPTION
+function parseCaption(cap) {
+  if (!cap) return { fotografo: null };
+  const m = cap.match(/\(\s*Foto[s]?\s*[:\-]\s*([^)]+)\)/i);
+  let fotografo = m ? m[1].trim() : null;
+  if (fotografo) {
+    fotografo = fotografo.replace(/\s*\/\s*archivo$/i, '').trim();
+    fotografo = fotografo.replace(/V[íi]ctor\s+Ro?d?r[íi]go/gi, 'Víctor Ruiz');
+    fotografo = fotografo.replace(/\bM\.\s+Bidegain\b/g, 'Miguel Bidegain');
+    if (/^V[íi]ctor\s+Ruiz\s*\/\s*Miguel\s+Bidegain$/i.test(fotografo)) fotografo = 'Víctor Ruiz';
+    if (PHOTO_ALIASES[fotografo]) fotografo = PHOTO_ALIASES[fotografo];
+  }
+  return { fotografo };
+}
+
+function extractName(cap) {
+  if (!cap) return null;
+  const txt = cap.replace(/\(\s*Foto[s]?\s*[:\-][^)]+\)/i, '').trim();
+  const tokens = txt.split(/\s+/);
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i].replace(/[,.;:]$/, '');
+    if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ'·\.\-]+$/.test(t)) continue;
+    if (NAME_STOPWORDS.has(t)) continue;
+    const out = [t];
+    for (let j = i+1; j < Math.min(i+4, tokens.length); j++) {
+      const t2 = tokens[j].replace(/[,.;:]$/, '');
+      if (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ'·\.\-]+$/.test(t2) && !NAME_STOPWORDS.has(t2)) out.push(t2);
+      else if (/^(de|del|la|y|San|Santa|el)$/i.test(t2)) out.push(t2);
+      else break;
+    }
+    if (out.length >= 2) {
+      while (out.length && /^(de|del|la|y|el)$/i.test(out[out.length-1])) out.pop();
+      return out.join(' ');
+    }
+  }
+  return null;
+}
+
+function extractCargo(cap, nombre) {
+  if (!cap || !nombre) return null;
+  // Trabajar con el texto después del nombre
+  const txt = cap.replace(/\(\s*Foto[s]?\s*[:\-][^)]+\)/i, '').trim();
+  const afterName = txt.substring(txt.indexOf(nombre) + nombre.length).trim();
+  for (const pat of CARGO_PATTERNS) {
+    const m = afterName.match(pat);
+    if (m && m[1]) {
+      let cargo = m[1].trim().replace(/\.$/, '');
+      // Cortar conectores finales
+      cargo = cargo.replace(/\s+(desde|y|en|para|con).*$/i, '');
+      // Capitalizar primera letra
+      cargo = cargo.charAt(0).toLowerCase() + cargo.slice(1);
+      return cargo;
+    }
+  }
+  return null;
+}
+
+function classifyTags(tags) {
+  const localizacion = [], sector = [], otros = [];
+  tags.forEach(t => {
+    if (LOCALIDADES_NAVARRA.has(t)) localizacion.push(t);
+    else if (SECTOR_KEYWORDS.some(k => t.toLowerCase().includes(k.toLowerCase()))) sector.push(t);
+    else otros.push(t);
+  });
+  return { localizacion, sector, otros };
+}
+
+function normalizePost(p) {
+  const media = p._embedded?.['wp:featuredmedia']?.[0];
+  const author = p._embedded?.author?.[0];
+  const tagsArr = (p._embedded?.['wp:term']?.[1] || []).map(t => t.name);
+  const caption = decode(strip(media?.caption?.rendered || ''));
+  const { fotografo } = parseCaption(caption);
+  const { localizacion, sector, otros } = classifyTags(tagsArr);
+  const nombre = extractName(caption);
+  const cargo = extractCargo(caption, nombre);
+  return {
+    id: p.id,
+    titulo: decode(p.title.rendered),
+    fecha: p.date.substring(0, 10),
+    anio: parseInt(p.date.substring(0,4)),
+    foto: media?.source_url || '',
+    fotoAlt: media?.alt_text || '',
+    pieFoto: caption,
+    fotografo: fotografo || '—',
+    periodista: author?.name || '—',
+    nombre, cargo,
+    excerpt: decode(strip(p.excerpt?.rendered || '')),
+    url: p.link,
+    localizacion, sector, otrosTags: otros,
+    todosTags: tagsArr
+  };
+}
+
+// FETCH
+async function loadAll() {
+  let page = 1, totalPages = 1;
+  const all = [];
+  try {
+    do {
+      const url = `${API}?categories=${CATEGORY_ID}&per_page=100&page=${page}&_embed=author,wp:featuredmedia,wp:term`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      totalPages = parseInt(r.headers.get('X-WP-TotalPages') || '1');
+      all.push(...await r.json());
+      page++;
+    } while (page <= totalPages);
+  } catch (e) {
+    $('state').innerHTML = '<span class="error">No he podido cargar el archivo: ' + e.message + '</span>';
+    return;
+  }
+  allPosts = all.map(normalizePost);
+  init();
+}
+
+// INIT
+function init() {
+  // Stats
+  const years = [...new Set(allPosts.map(p => p.anio))].sort((a,b)=>a-b);
+  const locs = [...new Set(allPosts.flatMap(p => p.localizacion))];
+  const sectorsAll = [...new Set(allPosts.flatMap(p => p.sector))];
+  const journsAll = [...new Set(allPosts.map(p => p.periodista).filter(j => j !== '—'))];
+  const photogsAll = [...new Set(allPosts.map(p => p.fotografo).filter(f => f !== '—'))];
+  $('s-posts').textContent = allPosts.length;
+  $('s-years').textContent = years.length;
+  $('s-locs').textContent = locs.length;
+  $('s-sectors').textContent = sectorsAll.length;
+  $('s-journalists').textContent = journsAll.length;
+  $('s-photogs').textContent = photogsAll.length;
+  $('stats').style.display = '';
+
+  // Collections
+  renderCollections();
+
+  // Filters
+  [...years].reverse().forEach(y => $('f-year').append(new Option(y, y)));
+  [...new Set(allPosts.map(p => p.periodista))].sort().forEach(j => $('f-journalist').append(new Option(j, j)));
+  [...locs].sort().forEach(l => $('f-location').append(new Option(l, l)));
+  const sectorCount = {};
+  allPosts.forEach(p => p.sector.forEach(s => sectorCount[s] = (sectorCount[s]||0)+1));
+  Object.entries(sectorCount).sort((a,b)=>b[1]-a[1]).forEach(([s,c]) => $('f-sector').append(new Option(`${s} (${c})`, s)));
+  [...photogsAll].sort().forEach(f => $('f-photographer').append(new Option(f, f)));
+
+  ['search','f-year','f-journalist','f-location','f-sector','f-photographer','sort'].forEach(id => {
+    $(id).addEventListener('input', applyFilters);
+    $(id).addEventListener('change', applyFilters);
+  });
+  $('clear').addEventListener('click', () => {
+    $('search').value = '';
+    ['f-year','f-journalist','f-location','f-sector','f-photographer'].forEach(id => $(id).value = '');
+    $('sort').value = 'date-desc';
+    currentCollection = null; onlyFaves = false;
+    $('btn-faves').classList.remove('active');
+    applyFilters();
+  });
+  $('btn-faves').addEventListener('click', () => {
+    onlyFaves = !onlyFaves;
+    $('btn-faves').classList.toggle('active', onlyFaves);
+    applyFilters();
+  });
+  document.querySelectorAll('.view-tab').forEach(t => {
+    t.addEventListener('click', () => switchView(t.dataset.view));
+  });
+
+  $('state').style.display = 'none';
+  $('grid').style.display = '';
+  applyFilters();
+}
+
+// COLLECTIONS
+function renderCollections() {
+  const cont = $('collections');
+  // Pre-calcular matches por colección (orden estable por entrevista más reciente)
+  const prepared = COLLECTIONS.map(c => {
+    const matches = allPosts.filter(c.filter).sort((a,b) => b.fecha.localeCompare(a.fecha));
+    return { c, matches };
+  }).filter(x => x.matches.length >= 3);
+
+  // Asignar covers sin repetir entre colecciones
+  const usedCovers = new Set();
+  const items = prepared.map(({ c, matches }) => {
+    let cover = null;
+    for (const p of matches) {
+      if (p.foto && !usedCovers.has(p.foto)) {
+        cover = p.foto;
+        usedCovers.add(p.foto);
+        break;
+      }
+    }
+    // Fallback ultra-improbable: si todas las fotos de la colección ya están gastadas
+    if (!cover) cover = matches.find(p => p.foto)?.foto || '';
+    return { ...c, count: matches.length, cover };
+  });
+  if (items.length === 0) return;
+  cont.innerHTML = items.map(c => `
+    <div class="collection" data-id="${c.id}">
+      <img src="${c.cover}" alt="">
+      <div class="collection-overlay"></div>
+      <div class="collection-content">
+        <div class="collection-name">${c.name}</div>
+        <div class="collection-count">${c.count} entrevistas</div>
+      </div>
+    </div>
+  `).join('');
+  cont.querySelectorAll('.collection').forEach(el => {
+    el.addEventListener('click', () => {
+      currentCollection = COLLECTIONS.find(c => c.id === el.dataset.id);
+      // Reset filtros para que se vea claramente
+      $('search').value = '';
+      ['f-year','f-journalist','f-location','f-sector','f-photographer'].forEach(id => $(id).value = '');
+      onlyFaves = false;
+      $('btn-faves').classList.remove('active');
+      window.scrollTo({ top: $('controls')?.offsetTop || 0, behavior: 'smooth' });
+      applyFilters();
+    });
+  });
+  $('collections-section').style.display = '';
+}
+
+// FILTERS
+function applyFilters() {
+  const q = $('search').value.trim().toLowerCase();
+  const year = $('f-year').value, journ = $('f-journalist').value, loc = $('f-location').value;
+  const sec = $('f-sector').value, photo = $('f-photographer').value;
+  const sort = $('sort').value;
+  const faves = onlyFaves ? getFaves() : null;
+
+  filtered = allPosts.filter(p => {
+    if (currentCollection && !currentCollection.filter(p)) return false;
+    if (faves && !faves.has(p.id)) return false;
+    if (year && String(p.anio) !== year) return false;
+    if (journ && p.periodista !== journ) return false;
+    if (loc && !p.localizacion.includes(loc)) return false;
+    if (sec && !p.sector.includes(sec)) return false;
+    if (photo && p.fotografo !== photo) return false;
+    if (q) {
+      const blob = ((p.nombre||'') + ' ' + (p.cargo||'') + ' ' + p.titulo + ' ' + p.excerpt + ' ' + p.pieFoto + ' ' + p.todosTags.join(' ')).toLowerCase();
+      if (!blob.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sort === 'date-desc') filtered.sort((a,b) => b.fecha.localeCompare(a.fecha));
+  else if (sort === 'date-asc') filtered.sort((a,b) => a.fecha.localeCompare(b.fecha));
+  else if (sort === 'name-asc') filtered.sort((a,b) => (a.nombre||a.titulo).localeCompare(b.nombre||b.titulo, 'es'));
+  else if (sort === 'random') filtered.sort(() => Math.random() - 0.5);
+
+  // Active collection display
+  if (currentCollection) {
+    $('active-coll').innerHTML = `· Colección: <strong>${currentCollection.name}</strong> <span class="clear-coll">limpiar</span>`;
+    $('active-coll').querySelector('.clear-coll').addEventListener('click', () => {
+      currentCollection = null;
+      applyFilters();
+    });
+  } else {
+    $('active-coll').innerHTML = '';
+  }
+
+  render();
+}
+
+function render() {
+  const n = filtered.length, total = allPosts.length;
+  $('count').innerHTML = n === total
+    ? `<strong>${n}</strong> entrevistas en el archivo`
+    : `<strong>${n}</strong> de ${total} entrevistas`;
+
+  if (currentView === 'grid') renderGrid();
+  else if (currentView === 'map') renderMap();
+  else if (currentView === 'timeline') renderTimeline();
+}
+
+function cardHTML(p, i, faves) {
+  return `
+    <article class="card" data-i="${i}">
+      <div class="card-photo">
+        <img src="${p.foto}" alt="${(p.fotoAlt||p.titulo).replace(/"/g,'&quot;')}" loading="lazy" decoding="async">
+        <button class="card-fave ${faves.has(p.id) ? 'is-fave' : ''}" data-fave-id="${p.id}" title="Guardar favorito" aria-label="Favorito">
+          <svg viewBox="0 0 24 24" fill="${faves.has(p.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="card-body">
+        ${p.nombre ? `<h3 class="card-name">${p.nombre}</h3>` : ''}
+        ${p.cargo ? `<div class="card-role">${p.cargo}</div>` : ''}
+        <h2 class="card-title">${p.titulo}</h2>
+        <div class="card-meta">
+          <span>${p.localizacion[0] || 'Navarra'}</span>
+          <span class="dot">·</span>
+          <span>${p.periodista}</span>
+          <span class="dot">·</span>
+          <span>${fmtShort(p.fecha)}</span>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function attachCardHandlers(grid) {
+  grid.querySelectorAll('.card:not([data-bound])').forEach(c => {
+    c.setAttribute('data-bound','1');
+    c.addEventListener('click', (e) => {
+      if (e.target.closest('.card-fave')) return;
+      openReader(filtered[parseInt(c.dataset.i)]);
+    });
+    const faveBtn = c.querySelector('.card-fave');
+    if (faveBtn) {
+      faveBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(faveBtn.dataset.faveId);
+        toggleFave(id);
+        const nowFave = isFave(id);
+        faveBtn.classList.toggle('is-fave', nowFave);
+        faveBtn.querySelector('svg').setAttribute('fill', nowFave ? 'currentColor' : 'none');
+      });
+    }
+  });
+}
+
+function renderGrid() {
+  const grid = $('grid');
+  // Reset
+  gridShown = 0;
+  if (gridObserver) { gridObserver.disconnect(); gridObserver = null; }
+  grid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="state">No hay coincidencias con esos filtros.</div>';
+    return;
+  }
+  appendGridPage();
+}
+
+function appendGridPage() {
+  const grid = $('grid');
+  const sentinel = grid.querySelector('.grid-sentinel');
+  if (sentinel) sentinel.remove();
+
+  const faves = getFaves();
+  const end = Math.min(gridShown + PAGE_SIZE, filtered.length);
+  const fragHtml = filtered.slice(gridShown, end).map((p, idx) => cardHTML(p, gridShown + idx, faves)).join('');
+  grid.insertAdjacentHTML('beforeend', fragHtml);
+  attachCardHandlers(grid);
+  gridShown = end;
+
+  // Si quedan más, añadir un sentinel para observar
+  if (gridShown < filtered.length) {
+    const s = document.createElement('div');
+    s.className = 'grid-sentinel';
+    s.setAttribute('aria-hidden','true');
+    s.style.cssText = 'grid-column: 1 / -1; height: 1px;';
+    grid.appendChild(s);
+    if (!gridObserver) {
+      gridObserver = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) appendGridPage();
+      }, { rootMargin: '600px 0px' });
+    }
+    gridObserver.observe(s);
+  }
+}
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.view-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  $('grid-view').style.display = view === 'grid' ? '' : 'none';
+  $('map-view').style.display = view === 'map' ? '' : 'none';
+  $('timeline-view').style.display = view === 'timeline' ? '' : 'none';
+  if (view === 'map' && !mapInstance) initMap();
+  render();
+}
+
+function initMap() {
+  mapInstance = L.map('map', { scrollWheelZoom: false }).setView([42.65, -1.65], 9);
+  L.tileLayer('https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO', subdomains: 'abcd', maxZoom: 19
+  }).addTo(mapInstance);
+  mapInstance.on('click', () => mapInstance.scrollWheelZoom.enable());
+}
+
+function renderMap() {
+  if (!mapInstance) return;
+  mapMarkers.forEach(m => mapInstance.removeLayer(m));
+  mapMarkers = [];
+  const byLoc = {};
+  filtered.forEach(p => {
+    p.localizacion.forEach(loc => {
+      if (!COORDS[loc]) return;
+      if (!byLoc[loc]) byLoc[loc] = [];
+      byLoc[loc].push(p);
+    });
+  });
+  Object.entries(byLoc).forEach(([loc, posts]) => {
+    const [lat, lng] = COORDS[loc];
+    const size = Math.min(14 + posts.length * 1.5, 38);
+    const icon = L.divIcon({ className: 'dot-marker', iconSize: [size, size], html: '' });
+    const m = L.marker([lat, lng], { icon }).addTo(mapInstance);
+    const previewList = posts.slice(0,6).map(p => `<li data-id="${p.id}">${p.nombre || p.titulo.substring(0,50)}</li>`).join('');
+    const more = posts.length > 6 ? `<div style="font-size:11px;color:#999;margin-top:8px;font-family:'Montserrat',sans-serif;">… y ${posts.length-6} más</div>` : '';
+    m.bindPopup(`<div class="popup-loc">${loc}</div><div class="popup-count">${posts.length} ${posts.length===1?'entrevista':'entrevistas'}</div><ul class="popup-list">${previewList}</ul>${more}`, { maxWidth: 280 });
+    m.on('popupopen', e => {
+      e.popup._contentNode.querySelectorAll('.popup-list li').forEach(li => {
+        li.addEventListener('click', () => {
+          const post = allPosts.find(x => x.id === parseInt(li.dataset.id));
+          if (post) openReader(post);
+        });
+      });
+    });
+    mapMarkers.push(m);
+  });
+}
+
+function renderTimeline() {
+  const tl = $('timeline');
+  const byYear = {};
+  filtered.forEach(p => {
+    if (!byYear[p.anio]) byYear[p.anio] = [];
+    byYear[p.anio].push(p);
+  });
+  const years = Object.keys(byYear).sort((a,b)=>b-a);
+  if (years.length === 0) {
+    tl.innerHTML = '<div class="state">No hay coincidencias con esos filtros.</div>';
+    return;
+  }
+  tl.innerHTML = years.map(y => `
+    <div class="tl-year">
+      <div>
+        <div class="tl-year-label">${y}</div>
+        <div class="tl-year-count">${byYear[y].length} entrevistas</div>
+      </div>
+      <div class="tl-items">
+        ${byYear[y].map(p => `
+          <div class="tl-item" data-id="${p.id}">
+            <div class="tl-thumb"><img src="${p.foto}" alt="" loading="lazy"></div>
+            <div class="tl-cap">${p.nombre || p.titulo.substring(0,40)}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+  tl.querySelectorAll('.tl-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const post = allPosts.find(p => p.id === parseInt(el.dataset.id));
+      if (post) openReader(post);
+    });
+  });
+}
+
+// READER (modo lectura completa)
+async function openReader(p) {
+  currentReaderList = filtered.length ? filtered : allPosts;
+  currentReaderIndex = currentReaderList.findIndex(x => x.id === p.id);
+  $('overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderReader(p);
+  // Cargar contenido completo en paralelo
+  loadFullContent(p);
+}
+
+function renderReader(p) {
+  $('r-img').src = p.foto;
+  $('r-img').alt = p.fotoAlt || p.titulo;
+  $('r-loc').textContent = (p.localizacion[0] || 'Navarra') + ' · ' + fmt(p.fecha);
+  $('r-name').textContent = p.nombre || '';
+  $('r-role').textContent = p.cargo || '';
+  $('r-title').textContent = p.titulo;
+  $('r-caption').textContent = p.pieFoto || '';
+  $('r-journalist').textContent = p.periodista;
+  $('r-photographer').textContent = p.fotografo;
+  $('r-date').textContent = fmt(p.fecha);
+  $('r-loc-full').textContent = p.localizacion.length ? p.localizacion.join(', ') : '—';
+  $('r-orig').href = p.url;
+  // Tags
+  $('r-tags').innerHTML = p.todosTags.map(t => `<span class="tag" data-tag="${t}">${t}</span>`).join('');
+  $('r-tags').querySelectorAll('.tag').forEach(tagEl => {
+    tagEl.addEventListener('click', () => {
+      $('search').value = tagEl.dataset.tag;
+      currentCollection = null; onlyFaves = false;
+      $('btn-faves').classList.remove('active');
+      applyFilters();
+      closeReader();
+    });
+  });
+  // Favorite state
+  const fave = isFave(p.id);
+  $('r-fave').classList.toggle('is-fave', fave);
+  // Prev/next
+  $('r-prev').disabled = currentReaderIndex <= 0;
+  $('r-next').disabled = currentReaderIndex >= currentReaderList.length - 1;
+  // Related
+  renderRelated(p);
+  // Loading state in content
+  $('r-content').innerHTML = '<div class="state"><span class="spinner"></span>Cargando entrevista completa…</div>';
+  // Scroll up
+  $('reader').scrollTo({ top: 0, behavior: 'instant' });
+}
+
+async function loadFullContent(p) {
+  try {
+    const r = await fetch(`${API}/${p.id}`);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const post = await r.json();
+    // Asegurar que sigue siendo la misma entrevista (por si cambió mientras se cargaba)
+    if (currentReaderList[currentReaderIndex]?.id !== p.id) return;
+    let html = post.content.rendered;
+    // Limpiar: eliminar elementos no deseados (caja de autor al final, scripts, etc.)
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,iframe[src*="ads"]').forEach(el => el.remove());
+    // Asegurar que las imágenes son responsivas
+    doc.querySelectorAll('img').forEach(img => {
+      img.removeAttribute('width');
+      img.removeAttribute('height');
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.setAttribute('loading','lazy');
+    });
+    $('r-content').innerHTML = doc.body.innerHTML;
+  } catch (e) {
+    $('r-content').innerHTML = `<div class="state"><span class="error">No se pudo cargar la entrevista completa.</span><br><br>Puedes leerla en el original: <a href="${p.url}" target="_blank" style="text-decoration:underline">NavarraCapital.es</a></div>`;
+  }
+}
+
+function renderRelated(p) {
+  const scored = allPosts.filter(x => x.id !== p.id).map(x => {
+    let s = 0;
+    if (x.periodista === p.periodista) s += 2;
+    if (x.fotografo === p.fotografo && x.fotografo !== '—') s += 1;
+    p.localizacion.forEach(l => { if (x.localizacion.includes(l)) s += 3; });
+    p.sector.forEach(sec => { if (x.sector.includes(sec)) s += 4; });
+    p.otrosTags.forEach(t => { if (x.otrosTags.includes(t)) s += 2; });
+    return { x, s };
+  }).filter(o => o.s > 0).sort((a,b) => b.s - a.s);
+  let related = scored.slice(0, 3).map(o => o.x);
+  if (related.length < 3) {
+    // Fallback: recientes
+    related = [...related, ...allPosts.filter(x => x.id !== p.id && !related.includes(x)).slice(0, 3 - related.length)];
+  }
+  $('r-related').innerHTML = related.map(r => `
+    <div class="related-card" data-id="${r.id}">
+      <div class="related-thumb"><img src="${r.foto}" alt="" loading="lazy"></div>
+      <div class="related-loc">${r.localizacion[0] || 'Navarra'}</div>
+      <div class="related-name">${r.nombre || r.titulo.substring(0,40)}</div>
+    </div>
+  `).join('');
+  $('r-related').querySelectorAll('.related-card').forEach(el => {
+    el.addEventListener('click', () => {
+      const post = allPosts.find(x => x.id === parseInt(el.dataset.id));
+      if (post) openReader(post);
+    });
+  });
+}
+
+function closeReader() {
+  $('overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  currentReaderIndex = -1;
+  $('share-menu').classList.remove('open');
+}
+
+// Toolbar
+$('r-prev').addEventListener('click', () => {
+  if (currentReaderIndex > 0) {
+    currentReaderIndex--;
+    const p = currentReaderList[currentReaderIndex];
+    renderReader(p);
+    loadFullContent(p);
+  }
+});
+$('r-next').addEventListener('click', () => {
+  if (currentReaderIndex < currentReaderList.length - 1) {
+    currentReaderIndex++;
+    const p = currentReaderList[currentReaderIndex];
+    renderReader(p);
+    loadFullContent(p);
+  }
+});
+$('r-close').addEventListener('click', closeReader);
+$('r-fave').addEventListener('click', () => {
+  const p = currentReaderList[currentReaderIndex];
+  if (!p) return;
+  toggleFave(p.id);
+  $('r-fave').classList.toggle('is-fave', isFave(p.id));
+  // Sync con la rejilla
+  document.querySelectorAll(`.card-fave[data-fave-id="${p.id}"]`).forEach(btn => {
+    btn.classList.toggle('is-fave', isFave(p.id));
+    btn.querySelector('svg').setAttribute('fill', isFave(p.id) ? 'currentColor' : 'none');
+  });
+});
+$('r-share').addEventListener('click', (e) => {
+  e.stopPropagation();
+  $('share-menu').classList.toggle('open');
+});
+document.addEventListener('click', () => $('share-menu').classList.remove('open'));
+$('share-menu').addEventListener('click', (e) => e.stopPropagation());
+$('share-menu').querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = currentReaderList[currentReaderIndex];
+    if (!p) return;
+    const url = p.url;
+    const text = `${p.nombre || p.titulo} — Entrevistas de Trabajo · Navarra Capital`;
+    switch (btn.dataset.share) {
+      case 'copy':
+        navigator.clipboard.writeText(url);
+        btn.textContent = '¡Copiado!';
+        setTimeout(() => btn.textContent = 'Copiar enlace', 1500);
+        break;
+      case 'twitter':
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
+        break;
+      case 'linkedin':
+        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
+        break;
+      case 'whatsapp':
+        window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank');
+        break;
+      case 'email':
+        window.location.href = `mailto:?subject=${encodeURIComponent(text)}&body=${encodeURIComponent(url)}`;
+        break;
+    }
+  });
+});
+
+$('overlay').addEventListener('click', (e) => { if (e.target === $('overlay')) closeReader(); });
+document.addEventListener('keydown', (e) => {
+  if (!$('overlay').classList.contains('open')) return;
+  if (e.key === 'Escape') closeReader();
+  else if (e.key === 'ArrowLeft') $('r-prev').click();
+  else if (e.key === 'ArrowRight') $('r-next').click();
+});
+
+loadAll();
+</script>
+</body>
+</html>
